@@ -1,4 +1,5 @@
 import React from 'react';
+import { menuSections } from '@/constants/sections';
 import { FooterProps } from './types';
 import timoImg from '@/assets/images/timo.JPEG';
 
@@ -8,13 +9,6 @@ const Footer: React.FC<FooterProps> = () => {
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
-
-  const navLinks = [
-    { label: 'Work', id: 'addie' },
-    { label: 'Migration', id: 'migration' },
-    { label: 'Projects', id: 'projects' },
-    { label: 'Contact', id: 'contact' },
-  ]
 
   const socialLinks = [
     {
@@ -77,7 +71,7 @@ const Footer: React.FC<FooterProps> = () => {
             <div>
               <h3 className="text-sm font-mono uppercase tracking-widest text-white/40 mb-4">Navigation</h3>
               <ul className="space-y-2">
-                {navLinks.map(({ label, id }) => (
+                {menuSections.map(({ label, id }) => (
                   <li key={id}>
                     <button
                       onClick={() => scrollTo(id)}

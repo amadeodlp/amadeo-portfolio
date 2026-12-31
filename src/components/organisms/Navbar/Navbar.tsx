@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
+import { menuSections } from '@/constants/sections'
 import { NavbarProps } from './types'
 
 const Navbar: React.FC<NavbarProps> = ({ isScrolled }) => {
@@ -42,12 +43,7 @@ const Navbar: React.FC<NavbarProps> = ({ isScrolled }) => {
         {/* Desktop Navigation */}
         <div className="flex items-center">
         <nav className="hidden md:flex space-x-6 mr-6">
-        {[
-        { label: 'Work', id: 'addie' },
-        { label: 'Migration', id: 'migration' },
-        { label: 'Projects', id: 'projects' },
-        { label: 'Contact', id: 'contact' },
-        ].map(({ label, id }) => (
+        {menuSections.map(({ label, id }) => (
         <button
             key={id}
           onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })}
@@ -101,12 +97,7 @@ const Navbar: React.FC<NavbarProps> = ({ isScrolled }) => {
           className="md:hidden bg-dark"
         >
           <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
-            {[
-              { label: 'Work', id: 'addie' },
-              { label: 'Migration', id: 'migration' },
-              { label: 'Projects', id: 'projects' },
-              { label: 'Contact', id: 'contact' },
-            ].map(({ label, id }) => (
+            {menuSections.map(({ label, id }) => (
               <button
                 key={id}
                 onClick={() => {
